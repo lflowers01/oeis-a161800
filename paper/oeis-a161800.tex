@@ -197,23 +197,23 @@ Figure~\ref{fig:architecture} illustrates how the Lean~4 modules assemble Theore
   widebox/.style={draw, thick, rounded corners=3pt, align=center, text width=14.1cm, inner xsep=5pt, inner ysep=4.5pt},
   arr/.style={-{Stealth[length=2.1mm]}, thick}
 ]
-  \node[box, fill=blue!6] (exp) at (-3.75, 2.75)
-    {Formal \texttt{exp}, $E_p$ \& $K$-section (\texttt{ExpEuler.lean})\\[1pt]\texttt{[CommRing R] [HasUniqueDiv R]}, $A(0)=B(0)=1$;\\proves \#1, \#8, \#12 ($H_p[f]$), \#13 ($H_2[f]$), $F, M_3$};
-  \node[box, fill=orange!9] (rothe) at (3.75, 2.75)
-    {Index splits, Rothe \& $\mathbb{Z}[\omega]$ norm (\texttt{Theta3.lean})\\[1pt]$\theta_3, S_{\mathrm{sq}}$ mod $4$, $\psi$ mod $3$ index splits;\\$\psi, \theta_3, A_0$ products; $A_0^3 + X\psi(X^3)^3 = \psi^4/\psi(X^3)$};
-
-  \node[widebox, fill=yellow!12] (quad) at (0, 0.85)
+  \node[widebox, fill=yellow!12] (quad) at (0, 0)
     {Cluster dissections \& parametric equivalence (\texttt{Quadrasection.lean}, \#2--\#7, \#9--\#11)\\[1pt]Base $\exists!$ \& $\exp$ bridges (\#2); direct $\theta_q$ comparison for $A = F(q^4)\theta_3$ (\#3--\#6) \& $M_3(q^3)\psi^3$ (\#10--\#11);\\$K$-section sufficiency in \#7 ($c(0)=2, c(1)=4$); \#13 + $S_{\mathrm{sq}}$ split for A161803 (\#9)};
 
-  \node[box, fill=purple!7] (audit) at (-3.75, -1.05)
+  \node[box, fill=blue!6, anchor=south] (exp) at ([xshift=-3.75cm, yshift=0.65cm]quad.north)
+    {Formal \texttt{exp}, $E_p$ \& $K$-section (\texttt{ExpEuler.lean})\\[1pt]\texttt{[CommRing R] [HasUniqueDiv R]}, $A(0)=B(0)=1$;\\proves \#1, \#8, \#12 ($H_p[f]$), \#13 ($H_2[f]$), $F, M_3$};
+  \node[box, fill=orange!9, anchor=south] (rothe) at ([xshift=3.75cm, yshift=0.65cm]quad.north)
+    {Index splits, Rothe \& $\mathbb{Z}[\omega]$ norm (\texttt{Theta3.lean})\\[1pt]$\theta_3, S_{\mathrm{sq}}$ mod $4$, $\psi$ mod $3$ index splits;\\$\psi, \theta_3, A_0$ products; $A_0^3 + X\psi(X^3)^3 = \psi^4/\psi(X^3)$};
+
+  \node[box, fill=purple!7, anchor=north] (audit) at ([xshift=-3.75cm, yshift=-0.65cm]quad.south)
     {Standalone ODE recursion (\texttt{Audit.lean})\\[1pt]Imports \texttt{Defs.lean} only; computable \texttt{odeRatCoeff}\\locks \texttt{hanna\_cluster\_initial\_values\_of\_ode}};
-  \node[box, fill=green!9] (sol) at (3.75, -1.05)
+  \node[box, fill=green!9, anchor=north] (sol) at ([xshift=3.75cm, yshift=-0.65cm]quad.south)
     {Comparator target export (\texttt{Solution.lean})\\[1pt]Re-exports \#1--\#13 (\texttt{ExpEuler} + \texttt{Quadrasection})\\and proves \#14 ($28$ prefix values via \texttt{Audit.lean})};
 
-  \draw[arr] (exp.south) -- (-3.75, 1.63);
-  \draw[arr] (rothe.south) -- (3.75, 1.63);
-  \draw[arr] (3.75, 0.07) -- (sol.north);
-  \draw[arr] (audit.east) -- (sol.west);
+  \draw[arr] (exp.south) -- (exp.south |- quad.north);
+  \draw[arr] (rothe.south) -- (rothe.south |- quad.north);
+  \draw[arr] (sol.north |- quad.south) -- (sol.north);
+  \draw[arr] (audit.east) -- (audit.east -| sol.west);
 \end{tikzpicture}}
 \caption{\raggedright Lean~4 module dependency architecture: in \texttt{ExpEuler.lean}, the generic $K$-section equivalence (Lemma~\ref{lem:ksection}) assumes \texttt{[CommRing R]}, \texttt{[HasUniqueDiv R]}, $K \neq 0$, and normalized unit constant terms $A(0) = B(0) = 1$ (giving $F(0) = 1$), proving universal laws \#12--\#13 and sufficiency in \#7, while \texttt{Audit.lean} independently verifies the rational-ODE prefix recurrences from \texttt{Defs.lean}.}\label{fig:architecture}
 \end{figure}
