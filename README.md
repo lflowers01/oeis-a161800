@@ -1,6 +1,6 @@
 # Lean 4 Proof of Paul D. Hanna's p-Adic Divisor-Exponential Conjectures and Theta Dissections for OEIS A161800–A161804
 
-[![Palomar Mechanical Preflight](https://github.com/lflowers01/oeis-a161800/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/lflowers01/oeis-a161800/actions/workflows/palomar-preflight.yml)
+[![Palomar Mechanical Preflight](https://github.com/lflowers01/oeis-a161800/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/lflowers01/oeis-a161800/actions/workflows/palomar-preflight.yml) [![Palomar registered](https://img.shields.io/badge/Palomar-registered%20%C2%B7%20PALOMAR--2026--12--18--000013-2ea44f)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000013) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25518319.svg)](https://doi.org/10.5281/zenodo.25518319)
 
 **Author & Maintainer:** Lucas Daniel Flowers (Purdue University, `lflowers01`)  
 **AI Co-Investigator & Formalization System:** Google Antigravity (`gemini-4-carbon`, `gemini-4-neon`) and OpenAI Codex CLI (`gpt-6.2-sol`, pre-submission editorial review; Lucas Daniel Flowers is sole human author & maintainer; see [Attribution & AI Disclosure](#attribution--ai-disclosure))  
